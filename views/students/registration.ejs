@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Course Registration — <%= student.firstName %> <%= student.lastName %></h4>
+  <a href="/students" class="btn btn-sm btn-outline-secondary">Back</a>
+</div>
+
+<div class="card mb-3"><div class="card-header fw-semibold">Current Registrations</div>
+  <div class="table-responsive"><table class="table table-sm mb-0">
+    <thead><tr><th>Course</th><th>Credits</th><th>Year/Sem</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <% regs.forEach(r => { %>
+      <tr>
+        <td><%= r.Course ? r.Course.code+' — '+r.Course.title : '' %></td>
+        <td><%= r.Course ? r.Course.creditUnits : '' %></td>
+        <td><%= r.academicYearId %>/<%= r.semesterId %></td>
+        <td><span class="badge bg-<%= r.status==='Registered'?'success':r.status==='Completed'?'primary':'secondary' %>"><%= r.status %></span></td>
+        <td><% if (r.status==='Registered') { %>
+          <form method="POST" action="/registrations/<%= r.id %>/drop" class="d-inline" data-confirm="Drop this course?"><button class="btn btn-sm btn-outline-danger">Drop</button></form>
+        <% } %></td>
+      </tr>
+      <% }); %>
+      <% if (!regs.length) { %><tr><td colspan="5" class="text-center text-muted py-3">No registrations</td></tr><% } %>
+    </tbody></table></div></div>
+
+<div class="card"><div class="card-header fw-semibold">Register for a Course</div>
+  <div class="card-body">
+    <form method="POST" action="/students/<%= student.id %>/register" class="row g-2 align-items-end">
+      <div class="col-md-4"><label class="form-label">Course</label>
+        <select name="courseId" class="form-select" required><option value="">Select course</option>
+          <% courses.forEach(c => { %><option value="<%= c.id %>"><%= c.code %> — <%= c.title %> (<%= c.creditUnits %> cr)</option><% }); %>
+        </select></div>
+      <div class="col-md-2"><label class="form-label">Year</label>
+        <select name="academicYearId" class="form-select" required><option value="">Select</option>
+          <% academicYears.forEach(y => { %><option value="<%= y.id %>"><%= y.name %></option><% }); %>
+        </select></div>
+      <div class="col-md-2"><label class="form-label">Semester</label>
+        <select name="semesterId" class="form-select" required><option value="">Select</option>
+          <% semesters.forEach(s => { %><option value="<%= s.id %>"><%= s.name %></option><% }); %>
+        </select></div>
+      <div class="col-md-2"><button class="btn btn-primary">Register</button></div>
+    </form>
+    <small class="text-muted">Prerequisites and program restrictions are enforced automatically.</small>
+  </div></div>

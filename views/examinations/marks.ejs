@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h4 class="mb-0">Enter Marks — <%= exam.title %></h4><small class="text-muted"><%= exam.Course ? exam.Course.code+' — '+exam.Course.title : '' %> | Max: <%= exam.maxScore %></small></div>
+  <a href="/examinations/<%= exam.id %>/results" class="btn btn-sm btn-outline-success">View Results</a>
+</div>
+
+<div class="card"><div class="card-body">
+  <form method="POST" action="/examinations/<%= exam.id %>/marks">
+    <div class="table-responsive"><table class="table table-sm">
+      <thead class="table-light"><tr><th>Student</th><th>Number</th><th style="width:140px">Marks</th><th>Grade</th></tr></thead>
+      <tbody>
+        <% students.forEach(s => { const m = s.result ? s.result.marksObtained : ''; %>
+        <tr>
+          <td><%= s.firstName %> <%= s.lastName %></td><td><%= s.studentNumber %></td>
+          <td><input type="number" step="0.01" min="0" max="<%= exam.maxScore %>" name="mark_<%= s.id %>" class="form-control form-control-sm" value="<%= m %>"></td>
+          <td><%= s.result ? s.result.grade || '-' : '-' %></td>
+        </tr>
+        <% }); %>
+        <% if (!students.length) { %><tr><td colspan="4" class="text-center text-muted">No registered students</td></tr><% } %>
+      </tbody></table></div>
+    <button class="btn btn-primary" <%= !students.length?'disabled':'' %>>Save Marks (Draft)</button>
+    <a href="/examinations" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div></div>

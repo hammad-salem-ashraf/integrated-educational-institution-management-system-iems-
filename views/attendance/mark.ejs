@@ -1,0 +1,40 @@
+<h4 class="mb-3">Mark Attendance</h4>
+<% if (pickCourse) { %>
+<div class="card"><div class="card-body">
+  <form method="GET" action="/attendance/mark" class="row g-2 align-items-end">
+    <div class="col-md-8"><label class="form-label">Select Course</label>
+      <select name="courseId" class="form-select" required><option value="">Choose...</option>
+        <% courses.forEach(c => { %><option value="<%= c.id %>"><%= c.code %> — <%= c.title %></option><% }); %>
+      </select></div>
+    <div class="col-md-4"><button class="btn btn-primary">Load Roster</button></div>
+  </form>
+</div></div>
+<% } else { %>
+<div class="card"><div class="card-body">
+  <form method="POST" action="/attendance/mark">
+    <input type="hidden" name="courseId" value="<%= courseId %>">
+    <input type="hidden" name="date" value="<%= date %>">
+    <div class="table-responsive"><table class="table table-sm">
+      <thead class="table-light"><tr><th>Student</th><th>Number</th><th>Status</th></tr></thead>
+      <tbody>
+        <% students.forEach(s => { %>
+        <tr>
+          <td><%= s.firstName %> <%= s.lastName %></td><td><%= s.studentNumber %></td>
+          <td>
+            <select name="rec_<%= s.id %>" class="form-select form-select-sm" style="width:auto">
+              <% ['Present','Absent','Late','Excused'].forEach(st => { %>
+              <option value="<%= st %>" <%= s.status===st?'selected':'' %>><%= st %></option>
+              <% }); %>
+            </select>
+          </td>
+        </tr>
+        <% }); %>
+        <% if (!students.length) { %><tr><td colspan="3" class="text-center text-muted">No registered students for this course</td></tr><% } %>
+      </tbody></table></div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" <%= !students.length?'disabled':'' %>>Save Attendance</button>
+      <a href="/attendance" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div></div>
+<% } %>

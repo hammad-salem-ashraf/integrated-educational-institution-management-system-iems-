@@ -1,0 +1,15 @@
+<h4 class="mb-3">Notifications</h4>
+<div class="d-flex justify-content-end mb-2">
+  <a href="/notifications/read-all" class="btn btn-sm btn-outline-primary">Mark All Read</a>
+</div>
+<div class="card"><div class="list-group list-group-flush">
+  <% notifications.forEach(n => { %>
+  <a href="<%= n.link || '/notifications' %>" class="list-group-item list-group-item-action <%= n.isRead?'':'fw-semibold bg-light' %>" <%= n.isRead?'':'data-read="/notifications/'+n.id+'/read"' %>>
+    <div class="d-flex justify-content-between">
+      <div><strong><%= n.title %></strong><br><small><%= n.message %></small></div>
+      <small class="text-muted text-nowrap ms-3"><%= n.createdAt ? new Date(n.createdAt).toLocaleString() : '' %></small>
+    </div>
+  </a>
+  <% }); %>
+  <% if (!notifications.length) { %><div class="list-group-item text-muted text-center py-4">No notifications.</div><% } %>
+</div></div>

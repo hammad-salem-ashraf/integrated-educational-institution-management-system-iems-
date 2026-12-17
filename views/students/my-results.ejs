@@ -1,0 +1,20 @@
+<h4 class="mb-3">My Results</h4>
+<p class="text-muted"><%= student.firstName %> <%= student.lastName %> — <%= student.studentNumber %></p>
+
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead class="table-light"><tr><th>Course</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Points</th><th>Credits</th></tr></thead>
+  <tbody>
+    <% let tc=0, tp=0; results.forEach(r => { tc+=parseFloat(r.creditUnits||0); tp+=parseFloat(r.gradePoint||0)*parseFloat(r.creditUnits||0); %>
+    <tr>
+      <td><%= r.Course ? r.Course.code+' — '+r.Course.title : '' %></td>
+      <td><%= r.caScore ?? '-' %></td><td><%= r.examScore ?? '-' %></td><td><%= r.totalScore ?? '-' %></td>
+      <td><span class="badge bg-<%= (r.gradePoint||0)>=2?'success':'danger' %>"><%= r.grade||'-' %></span></td>
+      <td><%= r.gradePoint ?? '-' %></td><td><%= r.creditUnits ?? '-' %></td>
+    </tr>
+    <% }); %>
+    <% if (!results.length) { %><tr><td colspan="7" class="text-center text-muted py-3">No published results</td></tr><% } %>
+  </tbody>
+  <% if (results.length) { %>
+  <tfoot class="table-light"><tr><th colspan="6" class="text-end">CGPA</th><th><%= cgpa || '-' %></th></tr></tfoot>
+  <% } %>
+</table></div></div>

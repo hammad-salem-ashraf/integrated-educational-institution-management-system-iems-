@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Academic Performance Report</h4>
+  <button class="btn btn-sm btn-outline-secondary" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print</button>
+</div>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="card"><div class="card-header fw-semibold">Grade Distribution</div>
+    <canvas id="gradeChart" height="220"></canvas></div></div>
+  <div class="col-lg-8">
+    <div class="card mb-3"><div class="card-header fw-semibold">Top Courses by Average Score</div>
+      <div class="table-responsive"><table class="table table-sm mb-0">
+        <thead><tr><th>Code</th><th>Course</th><th>Avg Score</th></tr></thead>
+        <tbody>
+          <% topCourses.forEach(c => { %><tr><td><%= c.code %></td><td><%= c.title %></td><td><%= c.avgScore ? Number(c.avgScore).toFixed(1) : '-' %></td></tr><% }); %>
+          <% if (!topCourses.length) { %><tr><td colspan="3" class="text-center text-muted">No data</td></tr><% } %>
+        </tbody></table></div></div>
+    <div class="card"><div class="card-header fw-semibold">Attendance Summary</div>
+      <table class="table table-sm mb-0"><tbody>
+        <% attendanceStats.forEach(a => { %><tr><td><%= a.status %></td><td class="text-end"><span class="badge bg-secondary"><%= a.count %></span></td></tr><% }); %>
+        <% if (!attendanceStats.length) { %><tr><td class="text-center text-muted">No data</td></tr><% } %>
+      </tbody></table></div>
+  </div>
+</div>
+<script>
+new Chart(document.getElementById('gradeChart'), {
+  type: 'doughnut',
+  data: {
+    labels: <%- JSON.stringify(gradeDist.map(g => g.grade || 'N/A')) %>,
+    datasets: [{ data: <%- JSON.stringify(gradeDist.map(g => parseInt(g.count))) %>, backgroundColor: ['#0d6efd','#198754','#ffc107','#dc3545','#6c757d','#20c997','#0dcaf0','#fd7e14','#6610f2','#d63384'] }]
+  },
+  options: { responsive: true }
+});
+</script>

@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h3 class="mb-0">Institution Dashboard</h3><small class="text-muted">Administrative overview</small></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+    <i class="bi bi-people text-primary icon"></i><div><h3 class="mb-0"><%= students %></h3><small class="text-muted">Students</small></div></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+    <i class="bi bi-person-badge text-success icon"></i><div><h3 class="mb-0"><%= staff %></h3><small class="text-muted">Staff</small></div></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+    <i class="bi bi-journal-check text-info icon"></i><div><h3 class="mb-0"><%= enrollments %></h3><small class="text-muted">Enrollments</small></div></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+    <i class="bi bi-person-plus text-warning icon"></i><div><h3 class="mb-0"><%= pendingApplicants %></h3><small class="text-muted">Pending Applicants</small></div></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5><%= faculties %></h5><small class="text-muted">Faculties</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5><%= departments %></h5><small class="text-muted">Departments</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5><%= programs %></h5><small class="text-muted">Programs</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5><%= courses %></h5><small class="text-muted">Courses</small></div></div></div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-header fw-semibold">Latest Announcements</div>
+      <ul class="list-group list-group-flush">
+        <% (recentAnnouncements||[]).forEach(a => { %>
+        <li class="list-group-item"><strong><%= a.title %></strong> <span class="badge bg-<%= a.priority==='Urgent'?'danger':a.priority==='Important'?'warning':'secondary' %> ms-1"><%= a.priority %></span><br><small class="text-muted"><%= (a.body||'').slice(0,120) %></small></li>
+        <% }); %>
+        <% if (!(recentAnnouncements||[]).length) { %><li class="list-group-item text-muted">No announcements.</li><% } %>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-header fw-semibold">Quick Actions</div>
+      <div class="card-body d-grid gap-2">
+        <a href="/students" class="btn btn-outline-primary">Manage Students</a>
+        <a href="/applicants" class="btn btn-outline-warning">Review Applicants</a>
+        <a href="/examinations" class="btn btn-outline-info">Examinations</a>
+        <a href="/reports/enrollment" class="btn btn-outline-success">Reports</a>
+      </div>
+    </div>
+  </div>
+</div>

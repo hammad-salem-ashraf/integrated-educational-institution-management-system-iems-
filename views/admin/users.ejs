@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">User Management</h4>
+  <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addModal"><i class="bi bi-plus-lg me-1"></i>Add User</button>
+</div>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead class="table-light"><tr><th>Username</th><th>Name</th><th>Email</th><th>Roles</th><th>Status</th><th>Last Login</th><th></th></tr></thead>
+  <tbody>
+    <% users.forEach(u => { %>
+    <tr>
+      <td><%= u.username %></td>
+      <td><%= u.firstName %> <%= u.lastName %></td>
+      <td><%= u.email %></td>
+      <td><% u.Roles.forEach(r => { %><span class="badge bg-primary me-1"><%= r.name %></span><% }); %></td>
+      <td><span class="badge bg-<%= u.isActive?'success':'danger' %>"><%= u.isActive?'Active':'Disabled' %></span></td>
+      <td><small><%= u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : 'Never' %></small></td>
+      <td class="text-end">
+        <a href="/admin/users/<%= u.id %>/edit" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+        <form method="POST" action="/admin/users/<%= u.id %>/toggle" class="d-inline"><button class="btn btn-sm btn-outline-warning"><%= u.isActive?'Disable':'Enable' %></button></form>
+        <% if (u.id !== user.id) { %>
+        <form method="POST" action="/admin/users/<%= u.id %>/delete" class="d-inline" data-confirm="Delete user <%= u.username %>?"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+        <% } %>
+      </td>
+    </tr>
+    <% }); %>
+  </tbody></table></div></div>
+
+<div class="modal fade" id="addModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <form method="POST" action="/admin/users"><div class="modal-header"><h5 class="modal-title">Add User</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-2">
+    <div class="col-6"><label class="form-label">Username</label><input name="username" class="form-control" required></div>
+    <div class="col-6"><label class="form-label">Email</label><input name="email" type="email" class="form-control" required></div>
+    <div class="col-6"><label class="form-label">First Name</label><input name="firstName" class="form-control" required></div>
+    <div class="col-6"><label class="form-label">Last Name</label><input name="lastName" class="form-control" required></div>
+    <div class="col-6"><label class="form-label">Password</label><input name="password" type="password" class="form-control" placeholder="Default: password123"></div>
+    <div class="col-6"><label class="form-label">Phone</label><input name="phone" class="form-control"></div>
+    <div class="col-12"><label class="form-label">Roles</label>
+      <select name="roleIds" class="form-select" multiple size="5">
+        <% roles.forEach(r => { %><option value="<%= r.id %>"><%= r.name %></option><% }); %>
+      </select></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-primary">Create User</button></div></form>
+</div></div></div>

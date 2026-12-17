@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Timetable</h4>
+  <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addModal"><i class="bi bi-plus-lg me-1"></i>Add Entry</button>
+</div>
+
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead class="table-light"><tr><th>Day</th><th>Time</th><th>Course</th><th>Lecturer</th><th>Room</th><th>Type</th><th></th></tr></thead>
+  <tbody>
+    <% entries.forEach(e => { %>
+    <tr>
+      <td><%= days[e.dayOfWeek] %></td>
+      <td><%= e.startTime %> - <%= e.endTime %></td>
+      <td><%= e.Course ? e.Course.code+' — '+e.Course.title : '-' %></td>
+      <td><%= e.Staff ? e.Staff.firstName+' '+e.Staff.lastName : '-' %></td>
+      <td><%= e.Classroom ? e.Classroom.name : '-' %></td>
+      <td><span class="badge bg-secondary"><%= e.type %></span></td>
+      <td class="text-end">
+        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#edit<%= e.id %>"><i class="bi bi-pencil"></i></button>
+        <form method="POST" action="/timetable/<%= e.id %>/delete" class="d-inline" data-confirm="Delete entry?"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+      </td>
+    </tr>
+    <% }); %>
+    <% if (!entries.length) { %><tr><td colspan="7" class="text-center text-muted py-3">No timetable entries</td></tr><% } %>
+  </tbody></table></div></div>
+
+<!-- Add modal -->
+<div class="modal fade" id="addModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <form method="POST" action="/timetable"><div class="modal-header"><h5 class="modal-title">Add Timetable Entry</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-2">
+    <div class="col-6"><label class="form-label">Day</label><select name="dayOfWeek" class="form-select" required><% for(let d=1;d<=7;d++){ %><option value="<%= d %>"><%= days[d] %></option><% } %></select></div>
+    <div class="col-6"><label class="form-label">Type</label><select name="type" class="form-select"><option>Lecture</option><option>Lab</option><option>Seminar</option><option>Tutorial</option></select></div>
+    <div class="col-6"><label class="form-label">Start</label><input type="time" name="startTime" class="form-control" required></div>
+    <div class="col-6"><label class="form-label">End</label><input type="time" name="endTime" class="form-control" required></div>
+    <div class="col-12"><label class="form-label">Course</label><select name="courseId" class="form-select"><option value="">None</option><% courses.forEach(c=>{ %><option value="<%= c.id %>"><%= c.code %> — <%= c.title %></option><% }); %></select></div>
+    <div class="col-12"><label class="form-label">Lecturer</label><select name="staffId" class="form-select"><option value="">None</option><% staff.forEach(s=>{ %><option value="<%= s.id %>"><%= s.firstName %> <%= s.lastName %></option><% }); %></select></div>
+    <div class="col-12"><label class="form-label">Room</label><select name="classroomId" class="form-select"><option value="">None</option><% classrooms.forEach(c=>{ %><option value="<%= c.id %>"><%= c.name %> (<%= c.capacity %>)</option><% }); %></select></div>
+    <div class="col-6"><label class="form-label">Year</label><select name="academicYearId" class="form-select"><option value="">-</option><% academicYears.forEach(y=>{ %><option value="<%= y.id %>"><%= y.name %></option><% }); %></select></div>
+    <div class="col-6"><label class="form-label">Semester</label><select name="semesterId" class="form-select"><option value="">-</option><% semesters.forEach(s=>{ %><option value="<%= s.id %>"><%= s.name %></option><% }); %></select></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-primary">Save</button></div></form>
+</div></div></div>
+
+<!-- Edit modals -->
+<% entries.forEach(e => { %>
+<div class="modal fade" id="edit<%= e.id %>" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <form method="POST" action="/timetable/<%= e.id %>"><div class="modal-header"><h5 class="modal-title">Edit Entry</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-2">
+    <div class="col-6"><label class="form-label">Day</label><select name="dayOfWeek" class="form-select" required><% for(let d=1;d<=7;d++){ %><option value="<%= d %>" <%= e.dayOfWeek==d?'selected':'' %>><%= days[d] %></option><% } %></select></div>
+    <div class="col-6"><label class="form-label">Type</label><select name="type" class="form-select"><% ['Lecture','Lab','Seminar','Tutorial'].forEach(t=>{ %><option <%= e.type===t?'selected':'' %>><%= t %></option><% }); %></select></div>
+    <div class="col-6"><label class="form-label">Start</label><input type="time" name="startTime" class="form-control" value="<%= e.startTime %>" required></div>
+    <div class="col-6"><label class="form-label">End</label><input type="time" name="endTime" class="form-control" value="<%= e.endTime %>" required></div>
+    <div class="col-12"><label class="form-label">Course</label><select name="courseId" class="form-select"><option value="">None</option><% courses.forEach(c=>{ %><option value="<%= c.id %>" <%= e.courseId==c.id?'selected':'' %>><%= c.code %> — <%= c.title %></option><% }); %></select></div>
+    <div class="col-12"><label class="form-label">Lecturer</label><select name="staffId" class="form-select"><option value="">None</option><% staff.forEach(s=>{ %><option value="<%= s.id %>" <%= e.staffId==s.id?'selected':'' %>><%= s.firstName %> <%= s.lastName %></option><% }); %></select></div>
+    <div class="col-12"><label class="form-label">Room</label><select name="classroomId" class="form-select"><option value="">None</option><% classrooms.forEach(c=>{ %><option value="<%= c.id %>" <%= e.classroomId==c.id?'selected':'' %>><%= c.name %></option><% }); %></select></div>
+    <div class="col-6"><label class="form-label">Year</label><select name="academicYearId" class="form-select"><option value="">-</option><% academicYears.forEach(y=>{ %><option value="<%= y.id %>" <%= e.academicYearId==y.id?'selected':'' %>><%= y.name %></option><% }); %></select></div>
+    <div class="col-6"><label class="form-label">Semester</label><select name="semesterId" class="form-select"><option value="">-</option><% semesters.forEach(s=>{ %><option value="<%= s.id %>" <%= e.semesterId==s.id?'selected':'' %>><%= s.name %></option><% }); %></select></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-primary">Update</button></div></form>
+</div></div></div>
+<% }); %>

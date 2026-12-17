@@ -1,0 +1,32 @@
+<h4 class="mb-3">System Settings</h4>
+<div class="row">
+  <div class="col-lg-8">
+    <% Object.keys(grouped).forEach(g => { %>
+    <div class="card mb-3"><div class="card-header fw-semibold text-capitalize"><%= g %></div>
+      <div class="card-body">
+        <form method="POST" action="/admin/settings">
+          <input type="hidden" name="_group" value="<%= g %>">
+          <% grouped[g].forEach(s => { %>
+          <div class="row g-2 mb-2 align-items-center">
+            <div class="col-md-4"><label class="form-label mb-0"><code><%= s.key %></code></label></div>
+            <div class="col-md-8"><input name="<%= s.key %>" class="form-control form-control-sm" value="<%= s.value||'' %>"></div>
+          </div>
+          <% }); %>
+          <button class="btn btn-sm btn-primary mt-2">Save <%= g %> Settings</button>
+        </form>
+      </div></div>
+    <% }); %>
+    <% if (!Object.keys(grouped).length) { %><div class="alert alert-info">No settings defined yet.</div><% } %>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-header fw-semibold">Add Setting</div>
+      <div class="card-body">
+        <form method="POST" action="/admin/settings/add">
+          <div class="mb-2"><label class="form-label">Key</label><input name="key" class="form-control" required></div>
+          <div class="mb-2"><label class="form-label">Value</label><input name="value" class="form-control"></div>
+          <div class="mb-2"><label class="form-label">Group</label><input name="group" class="form-control" value="general"></div>
+          <button class="btn btn-sm btn-outline-primary">Add</button>
+        </form>
+      </div></div>
+  </div>
+</div>

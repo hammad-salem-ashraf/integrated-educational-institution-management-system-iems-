@@ -1,0 +1,13 @@
+<h4 class="mb-3">Login History</h4>
+<div class="card"><div class="table-responsive"><table class="table table-sm table-hover mb-0">
+  <thead class="table-light"><tr><th>User</th><th>IP</th><th>Result</th><th>User Agent</th><th>Time</th></tr></thead>
+  <tbody>
+    <% logs.forEach(l => { %>
+    <tr><td><%= l.User ? l.User.username : ('#'+l.userId) %></td><td><%= l.ipAddress||'-' %></td>
+        <td><span class="badge bg-<%= l.success?'success':'danger' %>"><%= l.success?'Success':'Failed' %></span></td>
+        <td><small><%= (l.userAgent||'').slice(0,60) %></small></td>
+        <td><small><%= l.loginAt ? new Date(l.loginAt).toLocaleString() : '' %></small></td></tr>
+    <% }); %>
+    <% if (!logs.length) { %><tr><td colspan="5" class="text-center text-muted py-3">No logins recorded</td></tr><% } %>
+  </tbody></table></div>
+  <div class="card-footer"><small class="text-muted"><%= count %> entries</small></div></div>

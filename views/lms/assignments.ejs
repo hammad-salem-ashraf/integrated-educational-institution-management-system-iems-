@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Assignments</h4>
+  <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addModal"><i class="bi bi-plus-lg me-1"></i>Create</button>
+</div>
+
+<div class="card mb-3"><div class="card-body">
+  <form method="GET" class="row g-2 align-items-end">
+    <div class="col-md-5"><label class="form-label">Filter by Course</label>
+      <select name="courseId" class="form-select" onchange="this.form.submit()">
+        <option value="">All Courses</option>
+        <% courses.forEach(c => { %><option value="<%= c.id %>" <%= String(courseId)===String(c.id)?'selected':'' %>><%= c.code %> — <%= c.title %></option><% }); %>
+      </select></div>
+  </form>
+</div></div>
+
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead class="table-light"><tr><th>Title</th><th>Course</th><th>Max Score</th><th>Due Date</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+    <% assignments.forEach(a => { %>
+    <tr><td><%= a.title %><br><small class="text-muted"><%= (a.description||'').slice(0,50) %></small></td>
+        <td><%= a.Course ? a.Course.code : '' %></td><td><%= a.maxScore %></td>
+        <td><%= a.dueDate ? new Date(a.dueDate).toLocaleDateString() : '-' %></td>
+        <td><span class="badge bg-<%= a.isPublished?'success':'secondary' %>"><%= a.isPublished?'Published':'Draft' %></span></td>
+        <td class="text-end">
+          <a href="/lms/assignments/<%= a.id %>/submissions" class="btn btn-sm btn-outline-info"><i class="bi bi-list-check"></i></a>
+          <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#edit<%= a.id %>"><i class="bi bi-pencil"></i></button>
+          <form method="POST" action="/lms/assignments/<%= a.id %>/delete" class="d-inline" data-confirm="Delete assignment?"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+        </td></tr>
+    <% }); %>
+    <% if (!assignments.length) { %><tr><td colspan="6" class="text-center text-muted py-3">No assignments</td></tr><% } %>
+  </tbody></table></div></div>
+
+<div class="modal fade" id="addModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <form method="POST" action="/lms/assignments"><div class="modal-header"><h5 class="modal-title">New Assignment</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-2">
+    <div class="col-12"><label class="form-label">Course</label><select name="courseId" class="form-select" required><option value="">Select</option><% courses.forEach(c=>{ %><option value="<%= c.id %>"><%= c.code %> — <%= c.title %></option><% }); %></select></div>
+    <div class="col-12"><label class="form-label">Title</label><input name="title" class="form-control" required></div>
+    <div class="col-12"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="2"></textarea></div>
+    <div class="col-12"><label class="form-label">Instructions</label><textarea name="instructions" class="form-control" rows="2"></textarea></div>
+    <div class="col-6"><label class="form-label">Max Score</label><input type="number" step="0.01" name="maxScore" class="form-control" value="100"></div>
+    <div class="col-6"><label class="form-label">Due Date</label><input type="datetime-local" name="dueDate" class="form-control"></div>
+    <div class="col-12 form-check ms-2"><input type="checkbox" name="isPublished" class="form-check-input" id="pub" checked><label class="form-check-label" for="pub">Published</label></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-primary">Create</button></div></form>
+</div></div></div>
+
+<% assignments.forEach(a => { %>
+<div class="modal fade" id="edit<%= a.id %>" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <form method="POST" action="/lms/assignments/<%= a.id %>"><div class="modal-header"><h5 class="modal-title">Edit Assignment</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-2">
+    <div class="col-12"><label class="form-label">Title</label><input name="title" class="form-control" value="<%= a.title %>" required></div>
+    <div class="col-12"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="2"><%= a.description||'' %></textarea></div>
+    <div class="col-12"><label class="form-label">Instructions</label><textarea name="instructions" class="form-control" rows="2"><%= a.instructions||'' %></textarea></div>
+    <div class="col-6"><label class="form-label">Max Score</label><input type="number" step="0.01" name="maxScore" class="form-control" value="<%= a.maxScore %>"></div>
+    <div class="col-6"><label class="form-label">Due Date</label><input type="datetime-local" name="dueDate" class="form-control" value="<%= a.dueDate ? new Date(a.dueDate).toISOString().slice(0,16) : '' %>"></div>
+    <div class="col-12 form-check ms-2"><input type="checkbox" name="isPublished" class="form-check-input" id="pub<%= a.id %>" <%= a.isPublished?'checked':'' %>><label class="form-check-label" for="pub<%= a.id %>">Published</label></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-primary">Update</button></div></form>
+</div></div></div>
+<% }); %>

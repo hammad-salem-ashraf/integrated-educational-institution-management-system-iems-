@@ -1,0 +1,14 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Attendance Report — <%= course ? course.code+' '+course.title : '' %></h4>
+  <button class="btn btn-sm btn-outline-secondary" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print</button>
+</div>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead class="table-light"><tr><th>Student</th><th>Number</th><th>Total Sessions</th><th>Present</th><th>Rate</th></tr></thead>
+  <tbody>
+    <% report.forEach(s => { %>
+    <tr><td><%= s.student.firstName %> <%= s.student.lastName %></td><td><%= s.student.studentNumber %></td>
+        <td><%= s.total %></td><td><%= s.present %></td>
+        <td><span class="badge bg-<%= s.pct>=75?'success':s.pct>=50?'warning':'danger' %>"><%= s.pct %>%</span></td></tr>
+    <% }); %>
+    <% if (!report.length) { %><tr><td colspan="5" class="text-center text-muted py-3">No attendance data</td></tr><% } %>
+  </tbody></table></div></div>

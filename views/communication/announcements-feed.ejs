@@ -1,0 +1,33 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Announcements</h4>
+  <% const can = (typeof userPermissions !== 'undefined' && (userPermissions.has('communication:create') || userPermissions.has('communication:*') || (typeof userRoleSlugs !== 'undefined' && userRoleSlugs.includes('super-admin')))); %>
+  <% if (can) { %><button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#annModal"><i class="bi bi-plus-lg me-1"></i>New Announcement</button><% } %>
+</div>
+
+<% announcements.forEach(a => { %>
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="d-flex justify-content-between">
+      <h6 class="mb-1"><%= a.title %></h6>
+      <span class="badge bg-<%= a.priority==='Urgent'?'danger':a.priority==='Important'?'warning':'secondary' %>"><%= a.priority %></span>
+    </div>
+    <p class="mb-1"><%= a.body %></p>
+    <small class="text-muted"><%= a.scope %> | <%= a.publishedAt ? new Date(a.publishedAt).toLocaleDateString() : '' %></small>
+  </div>
+</div>
+<% }); %>
+<% if (!announcements.length) { %><div class="alert alert-info">No announcements.</div><% } %>
+
+<% if (can) { %>
+<div class="modal fade" id="annModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <form method="POST" action="/announcements/publish"><div class="modal-header"><h5 class="modal-title">New Announcement</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-2">
+    <div class="col-12"><label class="form-label">Title</label><input name="title" class="form-control" required></div>
+    <div class="col-12"><label class="form-label">Body</label><textarea name="body" class="form-control" rows="4" required></textarea></div>
+    <div class="col-6"><label class="form-label">Scope</label><select name="scope" class="form-select"><option>Institution</option><option>Faculty</option><option>Department</option><option>Course</option></select></div>
+    <div class="col-6"><label class="form-label">Priority</label><select name="priority" class="form-select"><option>Normal</option><option>Important</option><option>Urgent</option></select></div>
+    <div class="col-12"><label class="form-label">Expires At (optional)</label><input type="datetime-local" name="expiresAt" class="form-control"></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-primary">Publish</button></div></form>
+</div></div></div>
+<% } %>

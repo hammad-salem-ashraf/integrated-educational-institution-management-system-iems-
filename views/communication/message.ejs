@@ -1,0 +1,14 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0"><%= msg.subject || 'Message' %></h4>
+  <a href="/messages" class="btn btn-sm btn-outline-secondary">Back</a>
+</div>
+<div class="card"><div class="card-body">
+  <p class="text-muted small">
+    From: <strong><%= msg.sender ? msg.sender.firstName+' '+msg.sender.lastName : '' %></strong> |
+    To: <strong><%= msg.receiver ? msg.receiver.firstName+' '+msg.receiver.lastName : '' %></strong> |
+    <%= msg.sentAt ? new Date(msg.sentAt).toLocaleString() : '' %>
+  </p>
+  <hr>
+  <p style="white-space:pre-wrap"><%= msg.body %></p>
+  <a href="/messages" class="btn btn-sm btn-outline-primary">Reply via Compose</a>
+</div></div>

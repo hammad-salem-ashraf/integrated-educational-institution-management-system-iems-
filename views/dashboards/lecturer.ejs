@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h3 class="mb-0">Lecturer Dashboard</h3>
+    <% if (staff) { %><small class="text-muted"><%= staff.firstName %> <%= staff.lastName %> — <%= staff.staffNumber %></small><% } %>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h4 class="mb-0"><%= (myCourses||[]).length %></h4><small class="text-muted">Assigned Courses</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h4 class="mb-0"><%= students %></h4><small class="text-muted">Enrolled Students</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h4 class="mb-0"><%= pendingSubs %></h4><small class="text-muted">Pending Submissions</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h4 class="mb-0"><%= upcomingExams %></h4><small class="text-muted">Upcoming Exams</small></div></div></div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-header fw-semibold">My Course Assignments</div>
+      <div class="table-responsive"><table class="table table-sm mb-0">
+        <thead><tr><th>Course</th><th>Semester</th><th>Group</th></tr></thead>
+        <tbody>
+          <% (myCourses||[]).forEach(c => { %>
+          <tr><td><%= c.Course ? c.Course.code + ' — ' + c.Course.title : '' %></td>
+              <td><%= c.Semester ? c.Semester.name : '-' %></td><td><%= c.classGroupId || '-' %></td></tr>
+          <% }); %>
+          <% if (!(myCourses||[]).length) { %><tr><td colspan="3" class="text-center text-muted">No courses assigned</td></tr><% } %>
+        </tbody></table></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mb-3"><div class="card-header fw-semibold">Quick Actions</div>
+      <div class="card-body d-grid gap-2">
+        <a href="/attendance/mark" class="btn btn-outline-primary">Mark Attendance</a>
+        <a href="/lms/materials" class="btn btn-outline-info">Upload Materials</a>
+        <a href="/lms/assignments" class="btn btn-outline-warning">Manage Assignments</a>
+        <a href="/examinations" class="btn btn-outline-danger">Enter Marks</a>
+      </div>
+    </div>
+    <div class="card"><div class="card-header fw-semibold">Notifications</div>
+      <ul class="list-group list-group-flush">
+        <% (notifications||[]).slice(0,6).forEach(n => { %>
+        <li class="list-group-item"><%= n.title %><br><small class="text-muted"><%= n.message %></small></li>
+        <% }); %>
+        <% if (!(notifications||[]).length) { %><li class="list-group-item text-muted">No notifications.</li><% } %>
+      </ul>
+    </div>
+  </div>
+</div>

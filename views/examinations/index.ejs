@@ -1,0 +1,34 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Examinations</h4>
+  <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addModal"><i class="bi bi-plus-lg me-1"></i>Schedule Exam</button>
+</div>
+
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead class="table-light"><tr><th>Title</th><th>Course</th><th>Type</th><th>Date</th><th>Time</th><th>Max</th><th></th></tr></thead>
+  <tbody>
+    <% exams.forEach(e => { %>
+    <tr><td><%= e.title %></td><td><%= e.Course ? e.Course.code+' — '+e.Course.title : '' %></td>
+        <td><span class="badge bg-<%= e.type==='Final'?'danger':e.type==='Midterm'?'warning':'info' %>"><%= e.type %></span></td>
+        <td><%= e.examDate || '-' %></td><td><%= e.startTime||'' %> - <%= e.endTime||'' %></td><td><%= e.maxScore %></td>
+        <td class="text-end">
+          <a href="/examinations/<%= e.id %>/marks" class="btn btn-sm btn-outline-primary" title="Enter Marks"><i class="bi bi-pencil-square"></i></a>
+          <a href="/examinations/<%= e.id %>/results" class="btn btn-sm btn-outline-success" title="Results"><i class="bi bi-table"></i></a>
+          <form method="POST" action="/examinations/<%= e.id %>/delete" class="d-inline" data-confirm="Delete exam?"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+        </td></tr>
+    <% }); %>
+    <% if (!exams.length) { %><tr><td colspan="7" class="text-center text-muted py-3">No examinations scheduled</td></tr><% } %>
+  </tbody></table></div></div>
+
+<div class="modal fade" id="addModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <form method="POST" action="/examinations"><div class="modal-header"><h5 class="modal-title">Schedule Examination</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-2">
+    <div class="col-12"><label class="form-label">Course</label><select name="courseId" class="form-select" required><option value="">Select</option><% courses.forEach(c=>{ %><option value="<%= c.id %>"><%= c.code %> — <%= c.title %></option><% }); %></select></div>
+    <div class="col-12"><label class="form-label">Title</label><input name="title" class="form-control" required placeholder="e.g. CSC101 Final Exam"></div>
+    <div class="col-6"><label class="form-label">Type</label><select name="type" class="form-select"><option>CA</option><option>Midterm</option><option>Final</option><option>Practical</option></select></div>
+    <div class="col-6"><label class="form-label">Max Score</label><input type="number" step="0.01" name="maxScore" class="form-control" value="100"></div>
+    <div class="col-6"><label class="form-label">Date</label><input type="date" name="examDate" class="form-control"></div>
+    <div class="col-3"><label class="form-label">Start</label><input type="time" name="startTime" class="form-control"></div>
+    <div class="col-3"><label class="form-label">End</label><input type="time" name="endTime" class="form-control"></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-primary">Schedule</button></div></form>
+</div></div></div>

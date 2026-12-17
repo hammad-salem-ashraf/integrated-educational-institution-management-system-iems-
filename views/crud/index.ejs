@@ -1,0 +1,83 @@
+<%
+const fkAssocMap = {
+  programId: 'Program', departmentId: 'Department', facultyId: 'Faculty',
+  academicYearId: 'AcademicYear', semesterId: 'Semester', classGroupId: 'ClassGroup',
+  classroomId: 'Classroom', courseId: 'Course', staffId: 'Staff', studentId: 'Student',
+  bookId: 'LibraryBook', categoryId: 'BookCategory', hostelId: 'Hostel', roomId: 'Room',
+  positionId: 'JobPosition', laboratoryId: 'Laboratory', equipmentId: 'Equipment',
+  researchProjectId: 'ResearchProject', feeStructureId: 'FeeStructure', invoiceId: 'Invoice',
+  senderId: 'sender', receiverId: 'receiver', scholarshipId: 'Scholarship',
+  accommodationId: 'Accommodation',
+};
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function assocLabel(a) {
+  if (!a) return null;
+  return a.name || a.title || a.code || ((a.firstName || '') + ' ' + (a.lastName || '')).trim() || a.studentNumber || a.staffNumber || a.username || ('#' + a.id);
+}
+function cellDisplay(r, key) {
+  let v = r[key];
+  if ((v === null || v === undefined || v === '') && key.endsWith('Id')) {
+    const an = fkAssocMap[key];
+    if (an && r[an]) v = assocLabel(r[an]);
+  }
+  if (v === null || v === undefined || v === '') return '<span class="text-muted">-</span>';
+  if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+  if (v instanceof Date) return esc(v.toISOString().slice(0, 10));
+  return esc(v);
+}
+%>
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h4 class="mb-0"><%= title %></h4>
+  <div class="d-flex gap-2">
+    <form method="GET" class="d-flex" action="<%= listBase %>">
+      <input type="text" name="q" class="form-control form-control-sm" placeholder="Search..." value="<%= q %>">
+      <button class="btn btn-sm btn-outline-secondary ms-1">Search</button>
+    </form>
+    <a href="<%= createPath %>" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i>Add New</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover table-striped mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <% columns.forEach(c => { %><th><%= c.label %></th><% }); %>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (!records || !records.length) { %>
+          <tr><td colspan="<%= columns.length + 1 %>" class="text-center text-muted py-4">No records found.</td></tr>
+        <% } %>
+        <% (records || []).forEach(r => { %>
+        <tr>
+          <% columns.forEach(c => { %>
+            <td><%- cellDisplay(r, c.key) %></td>
+          <% }); %>
+          <td class="text-end">
+            <a href="<%= listBase %>/<%= r.id %>/edit" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+            <form method="POST" action="<%= listBase %>/<%= r.id %>/delete" class="d-inline" data-confirm="Delete this record?">
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <small class="text-muted"><%= count %> record(s)</small>
+    <% if (totalPages > 1) { %>
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        <% for (let p = 1; p <= totalPages; p++) { %>
+          <li class="page-item <%= p === page ? 'active' : '' %>">
+            <a class="page-link" href="<%= listBase %>?page=<%= p %>&q=<%= encodeURIComponent(q || '') %>"><%= p %></a>
+          </li>
+        <% } %>
+      </ul>
+    </nav>
+    <% } %>
+  </div>
+</div>

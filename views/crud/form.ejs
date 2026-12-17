@@ -1,0 +1,80 @@
+<%
+// Resolve select options for FK fields from view locals
+const assocKeys = {
+  programId: ['programs','Program'], departmentId: ['departments','Department'], facultyId: ['faculties','Faculty'],
+  academicYearId: ['academicYears','AcademicYear','academicYear'], semesterId: ['semesters','Semester','semester'],
+  classGroupId: ['classGroups','ClassGroup','classGroup'], classroomId: ['classrooms','Classroom','classroom'],
+  courseId: ['courses','Course','course'], staffId: ['staff','staffList','Staff','lecturers','lecturer'],
+  studentId: ['students','Student','student'], bookId: ['books','Book','book'],
+  categoryId: ['categories','BookCategory','category'], hostelId: ['hostels','Hostel','hostel'],
+  roomId: ['rooms','Room','room'], positionId: ['positions','JobPosition','position'],
+  laboratoryId: ['laboratories','Laboratory','laboratory','labs'], equipmentId: ['equipment','Equipment'],
+  researchProjectId: ['projects','ResearchProject','researchProjects'], feeStructureId: ['feeStructures','FeeStructure'],
+  invoiceId: ['invoices','Invoice'], senderId: ['users','Users'], receiverId: ['users','Users'],
+  scholarshipId: ['scholarships','Scholarship'], accommodationId: ['accommodations','Accommodation'],
+  approvedBy: ['staff','users'], reviewedBy: ['staff','users'], headId: ['staff','users'],
+  invigilatorId: ['staff','users'], uploadedBy: ['users'], createdBy: ['users'],
+};
+function escAttr(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function optLabel(o){
+  if (!o) return '';
+  const n = o.name || o.title || o.code;
+  const p = ((o.firstName||'')+' '+(o.lastName||'')).trim();
+  return n || (p ? p + (o.studentNumber ? ' ('+o.studentNumber+')' : o.staffNumber ? ' ('+o.staffNumber+')' : '') : (o.studentNumber || o.staffNumber || o.username || ('#'+o.id)));
+}
+function getOptions(name){
+  const keys = assocKeys[name] || [];
+  const so = (typeof selectOptions !== 'undefined' && selectOptions) ? selectOptions : {};
+  for (const k of keys) { if (Array.isArray(so[k])) return so[k]; }
+  return null;
+}
+const val = (f) => {
+  const fd = (typeof formData !== 'undefined' && formData) ? formData : {};
+  if (mode === 'create' && fd[f.name] !== undefined) return fd[f.name];
+  const r = record || {};
+  return r[f.name] !== undefined ? r[f.name] : '';
+};
+%>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0"><%= title %></h4>
+  <a href="<%= basePath %>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+</div>
+<div class="card">
+  <div class="card-body">
+    <form method="POST" action="<%= action %>" enctype="multipart/form-data">
+      <div class="row g-3">
+        <% fields.forEach(f => { %>
+        <div class="col-md-<%= ['textarea'].includes(f.type) ? 12 : 6 %>">
+          <label class="form-label"><%= f.label %></label>
+          <% if (f.type === 'checkbox') { %>
+            <div class="form-check mt-2">
+              <input type="checkbox" name="<%= f.name %>" value="on" class="form-check-input" id="f_<%= f.name %>" <%= val(f) ? 'checked' : '' %>>
+              <label class="form-check-label" for="f_<%= f.name %>">Yes</label>
+            </div>
+          <% } else if (f.type === 'textarea') { %>
+            <textarea name="<%= f.name %>" class="form-control" rows="3"><%= escAttr(val(f)) %></textarea>
+          <% } else if (f.type === 'select') { %>
+            <% const opts = getOptions(f.name); %>
+            <% if (opts && opts.length) { %>
+            <select name="<%= f.name %>" class="form-select">
+              <option value="">-- Select --</option>
+              <% opts.forEach(o => { %>
+                <option value="<%= o.id %>" <%= String(val(f)) === String(o.id) ? 'selected' : '' %>><%= optLabel(o) %></option>
+              <% }); %>
+            </select>
+            <% } else { %>
+            <input type="number" name="<%= f.name %>" class="form-control" value="<%= escAttr(val(f)) %>">
+            <% } %>
+          <% } else { %>
+            <input type="<%= f.type %>" name="<%= f.name %>" class="form-control" value="<%= escAttr(val(f)) %>" <%= f.type === 'password' ? '' : '' %>>
+          <% } %>
+        </div>
+        <% }); %>
+      </div>
+      <div class="mt-4">
+        <button class="btn btn-primary"><i class="bi bi-save me-1"></i><%= mode === 'create' ? 'Create' : 'Update' %></button>
+        <a href="<%= basePath %>" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

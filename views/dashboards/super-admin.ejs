@@ -1,0 +1,44 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h3 class="mb-0">Super Administrator Dashboard</h3><small class="text-muted">System-wide overview</small></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+    <i class="bi bi-people-fill text-primary icon"></i><div><h3 class="mb-0"><%= users %></h3><small class="text-muted">Total Users</small></div></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+    <i class="bi bi-mortarboard text-success icon"></i><div><h3 class="mb-0"><%= students %></h3><small class="text-muted">Students</small></div></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+    <i class="bi bi-person-badge text-info icon"></i><div><h3 class="mb-0"><%= employees %></h3><small class="text-muted">Employees</small></div></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+    <i class="bi bi-bank text-warning icon"></i><div><h3 class="mb-0"><%= faculties %></h3><small class="text-muted">Faculties</small></div></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5><%= departments %></h5><small class="text-muted">Departments</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5><%= programs %></h5><small class="text-muted">Programs</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5><%= activeCourses %></h5><small class="text-muted">Active Courses</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5><%= auditCount %></h5><small class="text-muted">Audit Events</small></div></div></div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-header fw-semibold">Recent System Activity</div>
+      <div class="table-responsive"><table class="table table-sm mb-0">
+        <thead><tr><th>User</th><th>Action</th><th>Module</th><th>Time</th></tr></thead>
+        <tbody>
+          <% (recentLogs||[]).forEach(l => { %><tr><td><%= l.username||'-' %></td><td><%= l.action %></td><td><%= l.module||'-' %></td><td><small><%= l.createdAt ? new Date(l.createdAt).toLocaleString() : '' %></small></td></tr><% }); %>
+          <% if (!(recentLogs||[]).length) { %><tr><td colspan="4" class="text-center text-muted">No activity yet</td></tr><% } %>
+        </tbody></table></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-header fw-semibold">Quick Actions</div>
+      <div class="card-body d-grid gap-2">
+        <a href="/admin/users" class="btn btn-outline-primary">Manage Users</a>
+        <a href="/admin/roles" class="btn btn-outline-primary">Roles & Permissions</a>
+        <a href="/applicants" class="btn btn-outline-warning">Pending Applicants (<%= pendingApplicants %>)</a>
+        <a href="/reports/enrollment" class="btn btn-outline-success">Reports</a>
+        <a href="/admin/settings" class="btn btn-outline-secondary">System Settings</a>
+      </div>
+    </div>
+  </div>
+</div>

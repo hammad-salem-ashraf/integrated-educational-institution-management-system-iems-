@@ -1,0 +1,45 @@
+<h4 class="mb-3">Messages</h4>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#inbox">Inbox (<%= received.length %>)</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#sent">Sent (<%= sent.length %>)</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#compose">Compose</a></li>
+</ul>
+
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="inbox">
+    <div class="card"><div class="list-group list-group-flush">
+      <% received.forEach(m => { %>
+      <a href="/messages/<%= m.id %>" class="list-group-item list-group-item-action <%= m.isRead?'':'fw-semibold bg-light' %>">
+        <strong><%= m.sender ? m.sender.firstName+' '+m.sender.lastName : '' %></strong> — <%= m.subject||'(no subject)' %>
+        <br><small class="text-muted"><%= (m.body||'').slice(0,80) %></small>
+      </a>
+      <% }); %>
+      <% if (!received.length) { %><div class="list-group-item text-muted text-center py-3">No messages.</div><% } %>
+    </div></div>
+  </div>
+  <div class="tab-pane fade" id="sent">
+    <div class="card"><div class="list-group list-group-flush">
+      <% sent.forEach(m => { %>
+      <a href="/messages/<%= m.id %>" class="list-group-item list-group-item-action">
+        To: <strong><%= m.receiver ? m.receiver.firstName+' '+m.receiver.lastName : '' %></strong> — <%= m.subject||'(no subject)' %>
+        <br><small class="text-muted"><%= (m.body||'').slice(0,80) %></small>
+      </a>
+      <% }); %>
+      <% if (!sent.length) { %><div class="list-group-item text-muted text-center py-3">No sent messages.</div><% } %>
+    </div></div>
+  </div>
+  <div class="tab-pane fade" id="compose">
+    <div class="card"><div class="card-body">
+      <form method="POST" action="/messages">
+        <div class="mb-3"><label class="form-label">To</label>
+          <select name="receiverId" class="form-select" required><option value="">Select recipient</option>
+            <% users.forEach(u => { %><option value="<%= u.id %>"><%= u.firstName %> <%= u.lastName %> (<%= u.username %>)</option><% }); %>
+          </select></div>
+        <div class="mb-3"><label class="form-label">Subject</label><input name="subject" class="form-control"></div>
+        <div class="mb-3"><label class="form-label">Message</label><textarea name="body" class="form-control" rows="5" required></textarea></div>
+        <button class="btn btn-primary">Send</button>
+      </form>
+    </div></div>
+  </div>
+</div>

@@ -1,0 +1,147 @@
+<!-- Login / Sign Up tabs -->
+<div class="auth-tabs" id="authTabs">
+  <span class="auth-tab-slider"></span>
+  <button type="button" class="auth-tab <%= typeof activeTab === 'undefined' || activeTab !== 'signup' ? 'active' : '' %>" data-tab="login">
+    <i class="bi bi-person"></i> Login
+  </button>
+  <button type="button" class="auth-tab <%= activeTab === 'signup' ? 'active' : '' %>" data-tab="signup">
+    <i class="bi bi-person-plus"></i> Sign Up
+  </button>
+</div>
+<% if (typeof flashSuccess !== 'undefined' && flashSuccess && flashSuccess.length) { flashSuccess.forEach(m => { %>
+  <div class="auth-alert alert alert-success"><%= m %></div>
+<% }); } %>
+<% if (typeof flashError !== 'undefined' && flashError && flashError.length) { flashError.forEach(m => { %>
+  <div class="auth-alert alert alert-danger"><%= m %></div>
+<% }); } %>
+<% if (typeof flashInfo !== 'undefined' && flashInfo && flashInfo.length) { flashInfo.forEach(m => { %>
+  <div class="auth-alert alert alert-info"><%= m %></div>
+<% }); } %>
+
+<!-- LOGIN PANE -->
+<div class="auth-pane <%= typeof activeTab === 'undefined' || activeTab !== 'signup' ? 'active' : '' %>" data-pane="login">
+  <h2 class="auth-title">Welcome Back!</h2>
+  <p class="auth-subtitle">Sign in to your account to continue</p>
+
+  <form method="POST" action="/auth/login" data-validate novalidate>
+    <div class="form-group">
+      <label for="loginUsername">Username</label>
+      <div class="input-wrap">
+        <i class="bi bi-person field-icon"></i>
+        <input type="text" id="loginUsername" name="username" placeholder="Enter your username" required autocomplete="username">
+      </div>
+      <div class="field-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="loginPassword">Password</label>
+      <div class="input-wrap">
+        <i class="bi bi-lock field-icon"></i>
+        <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required autocomplete="current-password">
+        <button type="button" class="pw-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button>
+      </div>
+      <div class="field-error"></div>
+    </div>
+
+    <div class="form-row">
+      <label class="remember-me"><input type="checkbox" name="remember"> Remember me</label>
+      <a href="/auth/forgot-password" class="forgot-link">Forgot Password?</a>
+    </div>
+
+    <button type="submit" class="btn-auth">
+      <i class="bi bi-box-arrow-in-right"></i> Sign In
+    </button>
+  </form>
+
+  <div class="auth-divider">or continue with</div>
+  <div class="social-row">
+    <button type="button" class="social-btn"><i class="bi bi-google"></i> Google</button>
+    <button type="button" class="social-btn"><i class="bi bi-microsoft"></i> Microsoft</button>
+    <button type="button" class="social-btn"><i class="bi bi-apple"></i> Apple</button>
+  </div>
+</div>
+
+<!-- SIGN UP PANE -->
+<div class="auth-pane <%= activeTab === 'signup' ? 'active' : '' %>" data-pane="signup">
+  <h2 class="auth-title">Create Account</h2>
+  <p class="auth-subtitle">Join EduManage and start managing smarter</p>
+
+  <form method="POST" action="/auth/register" data-validate novalidate>
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <div class="input-wrap">
+        <i class="bi bi-person field-icon"></i>
+        <input type="text" id="fullName" name="fullName" placeholder="John Doe" required autocomplete="name">
+      </div>
+      <div class="field-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="regEmail">Email Address</label>
+      <div class="input-wrap">
+        <i class="bi bi-envelope field-icon"></i>
+        <input type="email" id="regEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="field-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <div class="input-wrap">
+        <i class="bi bi-telephone field-icon"></i>
+        <input type="tel" id="phone" name="phone" placeholder="+1 234 567 890" autocomplete="tel">
+      </div>
+      <div class="field-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="accountType">Account Type</label>
+      <div class="input-wrap">
+        <i class="bi bi-person-badge field-icon"></i>
+        <select id="accountType" name="accountType">
+          <option value="student">Student</option>
+          <option value="lecturer">Lecturer</option>
+          <option value="registrar">Registrar</option>
+          <option value="finance">Finance Officer</option>
+          <option value="librarian">Librarian</option>
+          <option value="hr">HR Officer</option>
+          <option value="exam">Examination Officer</option>
+        </select>
+      </div>
+      <div class="field-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="regPassword">Password</label>
+      <div class="input-wrap">
+        <i class="bi bi-lock field-icon"></i>
+        <input type="password" id="regPassword" name="password" placeholder="Min. 8 characters" required data-pw-meter="pwMeter" autocomplete="new-password">
+        <button type="button" class="pw-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button>
+      </div>
+      <div class="pw-meter" id="pwMeter" data-score="0">
+        <div class="bars"><span></span><span></span><span></span><span></span></div>
+        <div class="pw-label"></div>
+      </div>
+      <div class="field-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="input-wrap">
+        <i class="bi bi-lock-fill field-icon"></i>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required autocomplete="new-password">
+      </div>
+      <div class="field-error"></div>
+    </div>
+
+    <label class="terms-row">
+      <input type="checkbox" name="terms" required>
+      <span>I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></span>
+    </label>
+    <div class="field-error"></div>
+
+    <button type="submit" class="btn-auth">
+      <i class="bi bi-person-plus"></i> Create Account
+    </button>
+  </form>
+</div>

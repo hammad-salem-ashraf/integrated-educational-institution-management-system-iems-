@@ -1,0 +1,18 @@
+<h4 class="mb-3">My Attendance</h4>
+<p class="text-muted"><%= student.firstName %> <%= student.lastName %> — <%= student.studentNumber %></p>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><h4 class="mb-0"><%= pct %>%</h4><small class="text-muted">Attendance Rate</small></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><h4 class="mb-0"><%= present %>/<%= total %></h4><small class="text-muted">Present / Total</small></div></div></div>
+</div>
+
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead class="table-light"><tr><th>Date</th><th>Course</th><th>Status</th><th>Remarks</th></tr></thead>
+  <tbody>
+    <% records.forEach(r => { %>
+    <tr><td><%= r.date %></td><td><%= r.Course ? r.Course.code+' — '+r.Course.title : '' %></td>
+        <td><span class="badge bg-<%= r.status==='Present'?'success':r.status==='Absent'?'danger':r.status==='Late'?'warning':'info' %>"><%= r.status %></span></td>
+        <td><%= r.remarks || '' %></td></tr>
+    <% }); %>
+    <% if (!records.length) { %><tr><td colspan="4" class="text-center text-muted py-3">No attendance records</td></tr><% } %>
+  </tbody></table></div></div>

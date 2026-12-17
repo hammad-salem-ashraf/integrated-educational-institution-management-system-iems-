@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Edit Role — <%= role.name %></h4>
+  <a href="/admin/roles" class="btn btn-sm btn-outline-secondary">Back</a>
+</div>
+<div class="card"><div class="card-body">
+  <form method="POST" action="/admin/roles/<%= role.id %>">
+    <div class="row g-3 mb-3">
+      <div class="col-md-5"><label class="form-label">Name</label><input name="name" class="form-control" value="<%= role.name %>" required></div>
+      <div class="col-md-7"><label class="form-label">Description</label><input name="description" class="form-control" value="<%= role.description||'' %>"></div>
+    </div>
+    <h6 class="mb-3">Permissions</h6>
+    <% Object.keys(grouped).forEach(mod => { %>
+    <div class="mb-3">
+      <h6 class="text-primary"><%= mod %></h6>
+      <div class="d-flex flex-wrap gap-3">
+        <% grouped[mod].forEach(p => { %>
+        <div class="form-check">
+          <input type="checkbox" name="permissionIds" value="<%= p.id %>" class="form-check-input" id="p<%= p.id %>"
+            <%= role.Permissions && role.Permissions.some(rp=>rp.id===p.id)?'checked':'' %>>
+          <label class="form-check-label" for="p<%= p.id %>"><%= p.action %></label>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+    <% }); %>
+    <button class="btn btn-primary">Save Permissions</button>
+    <a href="/admin/roles" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div></div>

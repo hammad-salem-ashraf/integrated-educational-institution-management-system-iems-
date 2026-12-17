@@ -1,0 +1,34 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Financial Report</h4>
+  <button class="btn btn-sm btn-outline-secondary" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print</button>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5>&#8373;<%= Number(totalInvoiced||0).toLocaleString() %></h5><small class="text-muted">Total Invoiced</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5 class="text-success">&#8373;<%= Number(totalCollected||0).toLocaleString() %></h5><small class="text-muted">Total Collected</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5 class="text-danger">&#8373;<%= Number(totalOutstanding||0).toLocaleString() %></h5><small class="text-muted">Outstanding</small></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h5><%= paymentCount %></h5><small class="text-muted">Payments</small></div></div></div>
+</div>
+
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card"><div class="card-header fw-semibold">By Payment Method</div>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Method</th><th>Count</th><th>Total</th></tr></thead>
+        <tbody>
+          <% byMethod.forEach(m => { %><tr><td><%= m.method %></td><td><%= m.count %></td><td>&#8373;<%= Number(m.total).toLocaleString() %></td></tr><% }); %>
+          <% if (!byMethod.length) { %><tr><td colspan="3" class="text-center text-muted">No payments</td></tr><% } %>
+        </tbody></table></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card"><div class="card-header fw-semibold">Recent Payments</div>
+      <div class="table-responsive"><table class="table table-sm mb-0">
+        <thead><tr><th>Student</th><th>Amount</th><th>Method</th><th>Ref</th><th>Date</th></tr></thead>
+        <tbody>
+          <% recent.forEach(p => { %><tr><td><%= p.Student ? p.Student.firstName+' '+p.Student.lastName : '' %></td>
+            <td>&#8373;<%= Number(p.amount).toLocaleString() %></td><td><%= p.method %></td><td><%= p.reference||'-' %></td>
+            <td><small><%= p.paidAt ? new Date(p.paidAt).toLocaleDateString() : '' %></small></td></tr><% }); %>
+          <% if (!recent.length) { %><tr><td colspan="5" class="text-center text-muted">No payments</td></tr><% } %>
+        </tbody></table></div></div>
+  </div>
+</div>

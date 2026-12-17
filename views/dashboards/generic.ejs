@@ -1,0 +1,45 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h3 class="mb-0">Dashboard</h3></div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card mb-3"><div class="card-header fw-semibold">Announcements</div>
+      <ul class="list-group list-group-flush">
+        <% (announcements||[]).slice(0,8).forEach(a => { %>
+        <li class="list-group-item"><strong><%= a.title %></strong> <span class="badge bg-secondary ms-1"><%= a.scope %></span><br><small class="text-muted"><%= (a.body||'').slice(0,150) %></small></li>
+        <% }); %>
+        <% if (!(announcements||[]).length) { %><li class="list-group-item text-muted">No announcements.</li><% } %>
+      </ul>
+    </div>
+    <% if (student) { %>
+    <div class="card"><div class="card-header fw-semibold">My Profile</div>
+      <div class="card-body">
+        <p class="mb-1"><strong><%= student.firstName %> <%= student.lastName %></strong> — <%= student.studentNumber %></p>
+        <p class="mb-0 text-muted"><%= student.Program ? student.Program.name : '' %></p>
+        <a href="/auth/profile" class="btn btn-sm btn-outline-primary mt-2">View Profile</a>
+      </div>
+    </div>
+    <% } %>
+    <% if (staff) { %>
+    <div class="card"><div class="card-header fw-semibold">My Profile</div>
+      <div class="card-body">
+        <p class="mb-1"><strong><%= staff.firstName %> <%= staff.lastName %></strong> — <%= staff.staffNumber %></p>
+        <p class="mb-0 text-muted"><%= staff.position || '' %></p>
+        <a href="/auth/profile" class="btn btn-sm btn-outline-primary mt-2">View Profile</a>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-header fw-semibold">Notifications</div>
+      <ul class="list-group list-group-flush">
+        <% (notifications||[]).slice(0,8).forEach(n => { %>
+        <li class="list-group-item <%= n.isRead?'':'fw-semibold' %>"><%= n.title %><br><small class="text-muted"><%= n.message %></small></li>
+        <% }); %>
+        <% if (!(notifications||[]).length) { %><li class="list-group-item text-muted">No notifications.</li><% } %>
+      </ul>
+      <div class="card-footer"><a href="/notifications" class="btn btn-sm btn-outline-primary">View All</a></div>
+    </div>
+  </div>
+</div>

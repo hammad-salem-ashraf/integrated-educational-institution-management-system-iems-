@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h4 class="mb-0">Results — <%= exam.title %></h4><small class="text-muted"><%= exam.Course ? exam.Course.code+' — '+exam.Course.title : '' %></small></div>
+  <div class="d-flex gap-2">
+    <a href="/examinations/<%= exam.id %>/marks" class="btn btn-sm btn-outline-primary">Edit Marks</a>
+    <form method="POST" action="/examinations/<%= exam.id %>/verify" data-confirm="Verify all draft results?"><button class="btn btn-sm btn-outline-warning">Verify All</button></form>
+    <form method="POST" action="/examinations/<%= exam.id %>/publish" data-confirm="Publish verified results to students?"><button class="btn btn-sm btn-success">Publish</button></form>
+  </div>
+</div>
+
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead class="table-light"><tr><th>Student</th><th>Number</th><th>Marks</th><th>Grade</th><th>Status</th></tr></thead>
+  <tbody>
+    <% results.forEach(r => { %>
+    <tr><td><%= r.Student ? r.Student.firstName+' '+r.Student.lastName : '' %></td>
+        <td><%= r.Student ? r.Student.studentNumber : '' %></td>
+        <td><%= r.marksObtained %> / <%= exam.maxScore %></td>
+        <td><span class="badge bg-<%= (r.gradePoint||0)>=2?'success':'danger' %>"><%= r.grade||'-' %></span></td>
+        <td><span class="badge bg-<%= r.status==='Published'?'success':r.status==='Verified'?'info':'secondary' %>"><%= r.status %></span></td></tr>
+    <% }); %>
+    <% if (!results.length) { %><tr><td colspan="5" class="text-center text-muted py-3">No results entered</td></tr><% } %>
+  </tbody></table></div></div>
+
+<div class="alert alert-info mt-3"><small>Workflow: enter marks (Draft) → Verify → Publish to students.</small></div>
